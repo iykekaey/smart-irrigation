@@ -11,7 +11,9 @@ app = Flask(__name__, static_folder='../frontend')
 CORS(app) # Enable CORS if frontend is served separately during dev
 
 # Configure Gemini API
-genai.configure(api_key="AIzaSyD4i1mQjc6n-GlrWDeSmbe3_Dtcce4f-3A")
+gemini_api_key = os.environ.get("GEMINI_API_KEY")
+if gemini_api_key:
+    genai.configure(api_key=gemini_api_key)
 gemini_model = genai.GenerativeModel('gemini-flash-latest')
 
 # OpenWeatherMap API Key
