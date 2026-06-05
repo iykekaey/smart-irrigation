@@ -14,7 +14,7 @@ CORS(app) # Enable CORS if frontend is served separately during dev
 gemini_api_key = os.environ.get("GEMINI_API_KEY")
 if gemini_api_key:
     genai.configure(api_key=gemini_api_key)
-gemini_model = genai.GenerativeModel('gemini-flash-latest')
+gemini_model = genai.GenerativeModel('gemini-flash-lite-latest')
 
 # OpenWeatherMap API Key
 API_KEY = "a6de1b185e04e9dd876a3c77587f996f"
