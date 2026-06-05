@@ -137,7 +137,7 @@ def predict():
             response = gemini_model.generate_content(prompt)
             ai_summary = response.text.strip()
         except Exception as e:
-            ai_summary = "AI summary temporarily unavailable."
+            ai_summary = f"Error: {str(e)}"
         
         return jsonify({
             "action": action_str,
