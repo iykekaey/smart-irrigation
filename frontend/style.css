@@ -11,9 +11,9 @@
     --shadow: 4px 4px 0px rgba(26, 47, 36, 0.1);
     --shadow-hover: 6px 6px 0px rgba(26, 47, 36, 0.15);
     
-    --action-0: #8C9993; /* No irrigation */
-    --action-1: #E0A96D; /* Light */
-    --action-2: #BA6B57; /* Heavy */
+    --action-0: #8C9993; 
+    --action-1: #E0A96D; 
+    --action-2: #BA6B57; 
 }
 
 * {

@@ -6,20 +6,20 @@ import numpy as np
 import requests
 import os
 import google.generativeai as genai
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__, static_folder='../frontend')
-CORS(app) # Enable CORS if frontend is served separately during dev
+CORS(app)
 
-# Configure Gemini API
 gemini_api_key = os.environ.get("GEMINI_API_KEY")
 if gemini_api_key:
     genai.configure(api_key=gemini_api_key)
 gemini_model = genai.GenerativeModel('gemini-flash-lite-latest')
 
-# OpenWeatherMap API Key
 API_KEY = "a6de1b185e04e9dd876a3c77587f996f"
 
-# Load the trained model
 MODEL_PATH = os.path.join(os.path.dirname(__file__), '../ml/irrigation_model.pkl')
 try:
     model = joblib.load(MODEL_PATH)
@@ -81,7 +81,7 @@ def predict():
         
     data = request.json
     try:
-        # Expected fields
+        
         temp = float(data['Temperature_C'])
         humidity = float(data['Humidity_pct'])
         soil_moisture = float(data['Soil_Moisture_pct'])
@@ -89,9 +89,8 @@ def predict():
         forecast_rain = float(data['Forecast_Rainfall_mm'])
         crop_type = data['Crop_Type']
         growth_stage = data['Growth_Stage']
-        
-        # Derived fields
-        solar_rad = 15.0 # Default assumption
+
+        solar_rad = 15.0 
         et0 = 0.0023 * solar_rad * (temp + 17.8) * np.sqrt(abs(temp - (temp - (100 - humidity)/5)))
         
         input_dict = {
@@ -108,7 +107,6 @@ def predict():
         
         df = pd.DataFrame([input_dict])
         
-        # Predict
         pred = int(model.predict(df)[0])
         probs = model.predict_proba(df)[0]
         confidence = float(max(probs)) * 100
@@ -120,7 +118,6 @@ def predict():
         }
         action_str = action_map[pred]
         
-        # Generate summary using Gemini
         prompt = f"""
         You are an expert agronomist AI helping a farmer.
         Based on the following data, write a short, simple, and friendly summary (max 3 sentences) explaining why the system recommended "{action_str}".

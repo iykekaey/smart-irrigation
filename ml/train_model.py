@@ -12,7 +12,7 @@ import joblib
 
 def train_and_save_model():
     print("Loading dataset...")
-    # Adjust path if run from root or ml directory
+
     csv_path = 'dataset/irrigation_dataset.csv'
     if not os.path.exists(csv_path):
         csv_path = '../dataset/irrigation_dataset.csv'
@@ -22,13 +22,11 @@ def train_and_save_model():
     X = df.drop('Irrigation_Action', axis=1)
     y = df['Irrigation_Action']
     
-    # Define categorical and numerical columns
     categorical_cols = ['Crop_Type', 'Growth_Stage']
     numerical_cols = ['Temperature_C', 'Humidity_pct', 'Soil_Moisture_pct', 
                       'Rainfall_24h_mm', 'Forecast_Rainfall_mm', 
                       'Solar_Radiation_MJ', 'Evapotranspiration_mm']
                       
-    # Preprocessing pipelines
     numeric_transformer = StandardScaler()
     categorical_transformer = OneHotEncoder(handle_unknown='ignore')
     
@@ -38,21 +36,17 @@ def train_and_save_model():
             ('cat', categorical_transformer, categorical_cols)
         ])
         
-    # Hybrid Model: Voting Classifier combining Random Forest and Neural Network (MLP)
-    # This provides a unique approach taking advantage of ensemble trees and deep learning
     clf1 = RandomForestClassifier(n_estimators=100, random_state=42, class_weight='balanced')
     clf2 = MLPClassifier(hidden_layer_sizes=(64, 32), max_iter=500, random_state=42, early_stopping=True)
     
     hybrid_model = VotingClassifier(
         estimators=[('rf', clf1), ('mlp', clf2)],
-        voting='soft' # Soft voting allows us to get predict_proba() for confidence levels
+        voting='soft'
     )
     
-    # Bundle preprocessing and modeling code in a pipeline
     clf = Pipeline(steps=[('preprocessor', preprocessor),
                           ('classifier', hybrid_model)])
-                          
-    # Split data
+                    
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
     
     print("Training Hybrid Model (Random Forest + Neural Network)...")
@@ -66,7 +60,6 @@ def train_and_save_model():
     print("\nClassification Report:")
     print(classification_report(y_test, y_pred))
     
-    # Ensure ml directory exists
     os.makedirs('ml', exist_ok=True)
     model_path = 'ml/irrigation_model.pkl'
     

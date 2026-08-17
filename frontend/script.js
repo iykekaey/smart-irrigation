@@ -100,17 +100,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function updateResultUI(data) {
-        // Update Action Text
         elements.actionResult.textContent = data.action;
         
-        // Update Color based on action
         const actionColors = ['var(--action-0)', 'var(--action-1)', 'var(--action-2)'];
         elements.actionResult.style.color = actionColors[data.action_code];
         
-        // Update Confidence
         elements.confidenceScore.textContent = `${data.confidence.toFixed(1)}%`;
         
-        // Update AI Summary
         if (data.ai_summary) {
             elements.aiSummaryText.textContent = data.ai_summary;
             elements.aiSummaryContainer.classList.remove('hidden');
@@ -118,7 +114,6 @@ document.addEventListener('DOMContentLoaded', () => {
             elements.aiSummaryContainer.classList.add('hidden');
         }
         
-        // Update Probabilities Bars
         const mappings = [
             { id: 0, key: "No Irrigation Required" },
             { id: 1, key: "Light Irrigation Required" },
