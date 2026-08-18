@@ -150,6 +150,6 @@ def predict():
         return jsonify({"error": str(e)}), 400
 
 if __name__ == '__main__':
-    # Port 7860 is required for HuggingFace Spaces
-    # host='0.0.0.0' makes the server accessible inside Docker
-    app.run(debug=False, host='0.0.0.0', port=7860)
+    # Render injects PORT env var; fallback to 10000 (Render default)
+    port = int(os.environ.get('PORT', 10000))
+    app.run(debug=False, host='0.0.0.0', port=port)

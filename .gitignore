@@ -6,5 +6,3 @@ venv/
 ENV/
 .idea/
 .vscode/
-*.pkl
-*.csv

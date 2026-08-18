@@ -18,8 +18,8 @@ COPY . .
 RUN python dataset/generate_dataset.py
 RUN python ml/train_model.py
 
-# Expose port 7860 (mandatory for HuggingFace Spaces)
-EXPOSE 7860
+# Expose the port Render will bind to (Render injects PORT env var)
+EXPOSE 10000
 
-# Run the Flask app on port 7860
-CMD ["python", "backend/app.py"]
+# Run with gunicorn for production (Render recommended)
+CMD gunicorn --bind 0.0.0.0:${PORT:-10000} backend.app:app
